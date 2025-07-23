@@ -1,0 +1,4 @@
+{
+  "no-inline-html": { "allowed_elements": ["details", "summary"] },
+	"line-length": false
+}

@@ -1,11 +1,11 @@
-# Copy GitHub PR Link
+# Copy GitHub PR
 
 Creates a link to a GitHub PR that you can paste in an application like Slack.
 
 The link is in the following format:
 
 ```handlebars
-<a href='{{url-to-pr}}'>PR #{{pr-number}} - {{pr-title}}</a>
+<a href="{{url-to-pr}}">PR #{{pr-number}} - {{pr-title}}</a>
 ```
 
 <details>

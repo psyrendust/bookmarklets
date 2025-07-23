@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My collection of bookmarklets</title>
+    <style>
+      /* GitHub Flavored Markdown Styles */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+          Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+        font-size: 16px;
+        line-height: 1.5;
+        color: #1f2328;
+        background-color: #ffffff;
+        max-width: 1012px;
+        margin: 0 auto;
+        padding: 45px;
+      }
+
+      /* Headings */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        margin-top: 24px;
+        margin-bottom: 16px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      h1 {
+        font-size: 2em;
+        border-bottom: 1px solid #d1d9e0;
+        padding-bottom: 0.3em;
+      }
+
+      h2 {
+        font-size: 1.5em;
+        border-bottom: 1px solid #d1d9e0;
+        padding-bottom: 0.3em;
+      }
+
+      h3 {
+        font-size: 1.25em;
+      }
+
+      h4 {
+        font-size: 1em;
+      }
+
+      h5 {
+        font-size: 0.875em;
+      }
+
+      h6 {
+        font-size: 0.85em;
+        color: #656d76;
+      }
+
+      /* Paragraphs */
+      p {
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+
+      /* Links */
+      a {
+        color: #0969da;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Code blocks */
+      pre {
+        padding: 16px;
+        overflow: auto;
+        font-size: 85%;
+        line-height: 1.45;
+        background-color: #f6f8fa;
+        border-radius: 6px;
+        margin-bottom: 16px;
+      }
+
+      code {
+        padding: 0.2em 0.4em;
+        margin: 0;
+        font-size: 85%;
+        white-space: break-spaces;
+        background-color: rgba(175, 184, 193, 0.2);
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, 'SF Mono', Consolas,
+          'Liberation Mono', Menlo, monospace;
+      }
+
+      pre code {
+        padding: 0;
+        margin: 0;
+        font-size: 100%;
+        word-break: normal;
+        white-space: pre-wrap;
+        background: transparent;
+        border: 0;
+      }
+
+      /* Lists */
+      ol,
+      ul {
+        margin-top: 0;
+        margin-bottom: 16px;
+        padding-left: 2em;
+      }
+
+      li {
+        margin-bottom: 0.25em;
+      }
+
+      /* Blockquotes */
+      blockquote {
+        padding: 0 1em;
+        color: #656d76;
+        border-left: 0.25em solid #d1d9e0;
+        margin: 0 0 16px 0;
+      }
+
+      blockquote > :first-child {
+        margin-top: 0;
+      }
+
+      blockquote > :last-child {
+        margin-bottom: 0;
+      }
+
+      /* Horizontal rule */
+      hr {
+        height: 0.25em;
+        padding: 0;
+        margin: 24px 0;
+        background-color: #d1d9e0;
+        border: 0;
+      }
+
+      /* Details/Summary */
+      details {
+        margin-bottom: 16px;
+      }
+
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+        padding: 8px 0;
+      }
+
+      summary:hover {
+        color: #0969da;
+      }
+
+      details[open] summary {
+        margin-bottom: 8px;
+      }
+
+      /* Tables */
+      table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        margin-top: 0;
+        margin-bottom: 16px;
+        width: 100%;
+      }
+
+      table th,
+      table td {
+        padding: 6px 13px;
+        border: 1px solid #d1d9e0;
+      }
+
+      table th {
+        font-weight: 600;
+        background-color: #f6f8fa;
+      }
+
+      table tr:nth-child(2n) {
+        background-color: #f6f8fa;
+      }
+
+      /* Syntax highlighting for code blocks */
+      .language-js,
+      .language-javascript {
+        color: #1f2328;
+      }
+
+      .language-handlebars {
+        color: #953800;
+      }
+
+      /* Responsive */
+      @media (max-width: 767px) {
+        body {
+          padding: 15px;
+        }
+      }
+
+      /* Copy button styles */
+      .code-container {
+        position: relative;
+      }
+
+      .copy-button {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #f6f8fa;
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+          Helvetica, Arial, sans-serif;
+        color: #656d76;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.2s ease-in-out,
+          background-color 0.2s ease-in-out;
+        z-index: 1;
+      }
+
+      .code-container:hover .copy-button {
+        opacity: 1;
+      }
+
+      .copy-button:hover {
+        background: #e1e4e8;
+        color: #1f2328;
+      }
+
+      .copy-button:active {
+        background: #d1d5da;
+      }
+
+      .copy-button.copied {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- content -->
+
+    <script>
+      function addCopyToClipboardButtons() {
+        // Find all code blocks (both pre elements and standalone code elements)
+        const codeBlocks = document.querySelectorAll('pre, code:not(pre code)');
+
+        codeBlocks.forEach(function (codeBlock) {
+          // Skip if already has a copy button
+          if (codeBlock.parentElement.classList.contains('code-container')) {
+            return;
+          }
+
+          // Create container wrapper
+          const container = document.createElement('div');
+          container.className = 'code-container';
+
+          // Wrap the code block
+          codeBlock.parentNode.insertBefore(container, codeBlock);
+          container.appendChild(codeBlock);
+
+          // Create copy button
+          const copyButton = document.createElement('button');
+          copyButton.className = 'copy-button';
+          copyButton.textContent = 'Copy';
+          copyButton.setAttribute('aria-label', 'Copy code to clipboard');
+
+          // Add click event to copy button
+          copyButton.addEventListener('click', function () {
+            const textToCopy = codeBlock.textContent || codeBlock.innerText;
+
+            // Try to use the modern clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard
+                .writeText(textToCopy)
+                .then(function () {
+                  showCopySuccess(copyButton);
+                })
+                .catch(function (err) {
+                  console.error('Failed to copy text: ', err);
+                  fallbackCopyTextToClipboard(textToCopy, copyButton);
+                });
+            } else {
+              // Fallback for older browsers
+              fallbackCopyTextToClipboard(textToCopy, copyButton);
+            }
+          });
+
+          container.appendChild(copyButton);
+        });
+      }
+
+      function fallbackCopyTextToClipboard(text, button) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            showCopySuccess(button);
+          } else {
+            console.error('Fallback: Could not copy text');
+          }
+        } catch (err) {
+          console.error('Fallback: Could not copy text: ', err);
+        }
+
+        document.body.removeChild(textArea);
+      }
+
+      function showCopySuccess(button) {
+        const originalText = button.textContent;
+        button.textContent = 'Copied!';
+        button.classList.add('copied');
+
+        setTimeout(function () {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      }
+
+      // Run the function when the page loads
+      document.addEventListener('DOMContentLoaded', addCopyToClipboardButtons);
+
+      // Also run immediately if the DOM is already loaded
+      if (document.readyState === 'loading') {
+        document.addEventListener(
+          'DOMContentLoaded',
+          addCopyToClipboardButtons,
+        );
+      } else {
+        addCopyToClipboardButtons();
+      }
+    </script>
+  </body>
+</html>

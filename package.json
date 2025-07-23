@@ -1,28 +1,46 @@
 {
-  "name": "bookmarklets",
-  "version": "1.0.0",
-  "description": "My collection of bookmarklets",
-  "main": "index.mjs",
-  "repository": "git@github.com:psyrendust/bookmarklets.git",
-  "author": "Larry Gordon <psyrendust@gmail.com>",
-  "license": "MIT",
-  "private": true,
-  "scripts": {
-    "build": "node index.mjs && eslint --fix README.md",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.18.0",
-    "eslint": "^9.18.0",
-    "eslint-config-prettier": "9.1.0",
-    "eslint-plugin-markdownlint": "0.6.0",
-    "eslint-plugin-prettier": "5.2.1",
-    "eslint-plugin-simple-import-sort": "12.1.1",
-    "globals": "^15.14.0",
-    "markdownlint": "^0.37.3",
-    "prettier": "^3.4.2",
-    "terser": "^5.37.0"
-  },
-  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
+	"name": "bookmarklets",
+	"version": "1.0.0",
+	"description": "My collection of bookmarklets",
+	"main": "index.mjs",
+	"repository": "git@github.com:psyrendust/bookmarklets.git",
+	"author": "Larry Gordon <psyrendust@gmail.com>",
+	"license": "MIT",
+	"private": true,
+	"engines": {
+		"node": "22.16.0"
+	},
+	"scripts": {
+		"build": "node index.mjs && yarn lint:fix",
+		"lint": "oxlint",
+		"lint:fix": "oxlint --fix --fix-suggestions && yarn lint:markdown",
+		"lint:markdown": "markdownlint README.md --fix",
+		"watch": "yarn watch:build & yarn watch:src",
+		"watch:build": "chokidar 'README.md' 'README.html' -c 'yarn lint:fix'",
+		"watch:src": "chokidar 'src/**/*' 'index.mjs' 'template.md' 'template.html' -c 'yarn build'",
+		"server": "http-server ./ -o /README.html",
+		"start": "yarn watch & yarn server"
+	},
+	"devDependencies": {
+		"@eslint/eslintrc": "3.3.1",
+		"@eslint/js": "9.30.0",
+		"@eslint/json": "0.12.0",
+		"@eslint/markdown": "6.6.0",
+		"chokidar-cli": "3.0.0",
+		"eslint": "9.30.0",
+		"eslint-config-prettier": "10.1.8",
+		"eslint-plugin-markdownlint": "0.9.0",
+		"eslint-plugin-prettier": "5.5.3",
+		"eslint-plugin-simple-import-sort": "12.1.1",
+		"globals": "16.3.0",
+		"http-server": "14.1.1",
+		"markdownlint": "0.38.0",
+		"markdownlint-cli": "^0.45.0",
+		"markdownlint-cli2": "^0.18.1",
+		"oxlint": "^1.8.0",
+		"prettier": "3.6.2",
+		"showdown": "2.1.0",
+		"terser": "5.43.1"
+	},
+	"packageManager": "yarn@4.9.2"
 }

@@ -1,5 +1,9 @@
-let getDefault = (item, value) =>
-	 undefined != item && item !== value ? item : value;
+function getDefault(item, value) {
+	if (undefined != item && item !== value) {
+		return item;
+	}
+	return value;
+}
 
 function createEl(type, attributes, style, content) {
 	let el = document.createElement(type);
@@ -10,10 +14,12 @@ function createEl(type, attributes, style, content) {
 	}
 	return el;
 }
+
 let debug = false;
 async function run() {
 	if (debug) console.clear();
 	console.log("running program");
+	let notificationTimeout = 5000;
 	let url = window.location.href;
 	let titleNode = document.querySelector(
 		"h1[class*='IncidentTitle_incidentTitle']",
@@ -56,24 +62,15 @@ async function run() {
 	console.log("anchor added to dom");
 
 	console.log("copying to clipboard");
-	// Modern clipboard API approach with fallback
-	try {
-		await navigator.clipboard.writeText(
-			wrapper.textContent || wrapper.textContent,
-		);
-		console.log("selection copied using modern clipboard API");
-	} catch {
-		console.log("falling back to legacy clipboard method");
-		// Fallback for older browsers or when clipboard API fails
-		var selection = window.getSelection();
-		var range = document.createRange();
-		range.selectNodeContents(wrapper);
-		selection.removeAllRanges();
-		selection.addRange(range);
-		// Use deprecated method as fallback
-		document.execCommand("copy");
-		console.log("selection copied using legacy method");
-	}
+	// Fallback for older browsers or when clipboard API fails
+	var selection = window.getSelection();
+	var range = document.createRange();
+	range.selectNodeContents(wrapper);
+	selection.removeAllRanges();
+	selection.addRange(range);
+	// Use deprecated method as fallback
+	document.execCommand("copy");
+	console.log("selection copied using legacy method");
 	console.log("send notification");
 
 	let notify = new Notification("Copy PagerDuty Incident Complete");
@@ -83,7 +80,7 @@ async function run() {
 		console.log("close notification");
 		notify.close();
 		console.groupEnd();
-	}, 5000);
+	}, notificationTimeout);
 }
 
 console.group("[COPY-PAGER-DUTY-INCIDENT]");

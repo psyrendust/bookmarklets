@@ -15,7 +15,9 @@ function createEl(type, attributes, style, content) {
 	return el;
 }
 
+const debug = !!globalThis.COPY_GITHUB_PR_DEBUG;
 async function run() {
+	if (debug) console.clear();
 	console.log("running program");
 	let notificationTimeout = 5000;
 	let url = globalThis.location.href;
@@ -32,14 +34,12 @@ async function run() {
 		}
 	};
 	removeAnchorContainer();
-	let styles = "opacity: 0; position:absolute; top:-1000px; left:0";
-	if (globalThis.COPY_GITHUB_PR_DEBUG) {
-		styles = "opacity: 1; position:absolute; top:10px; left:10px"
-	}
 	anchorContainer = createEl(
 		"span",
 		{ id: "data-copy" },
-		styles,
+		debug
+			? "opacity: 1; position:absolute; top:100px; left:0"
+			: "opacity: 0; position:absolute; top:-1000px; left:0",
 	);
 	let wrapper = createEl("div", { id: "data-copy-wrapper" }, undefined);
 	let prefix = createEl("span", { id: "data-copy-prefix" }, undefined, ":pr: ");
@@ -57,32 +57,22 @@ async function run() {
 	console.log("anchor added to dom");
 
 	console.log("copying to clipboard");
-	// Modern clipboard API approach with fallback
-	try {
-		await navigator.clipboard.writeText(
-			wrapper.textContent || wrapper.textContent,
-		);
-		console.log("selection copied using modern clipboard API");
-	} catch {
-		console.log("falling back to legacy clipboard method");
-		// Fallback for older browsers or when clipboard API fails
-		let selection = globalThis.getSelection();
-		let range = document.createRange();
-		range.selectNodeContents(wrapper);
-		selection.removeAllRanges();
-		selection.addRange(range);
-		// Use deprecated method as fallback
-		document.execCommand("copy");
-		console.log("selection copied using legacy method");
-	}
+
+	// Fallback for older browsers or when clipboard API fails
+	let selection = globalThis.getSelection();
+	let range = document.createRange();
+	range.selectNodeContents(wrapper);
+	selection.removeAllRanges();
+	selection.addRange(range);
+	// Use deprecated method as fallback
+	document.execCommand("copy");
+	console.log("selection copied using legacy method");
 	console.log("send notification");
 
 	let notify = new Notification("Copy GitHub PR Complete");
 	console.log("wait to close notification");
 	setTimeout(() => {
-		if (!globalThis.COPY_GITHUB_PR_DEBUG) {
-			removeAnchorContainer();
-		}
+		if (!debug) removeAnchorContainer();
 		console.log("close notification");
 		notify.close();
 		console.groupEnd();

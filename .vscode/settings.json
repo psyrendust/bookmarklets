@@ -14,5 +14,6 @@
 	"editor.formatOnSaveMode": "file",
   "[javascript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
+	},
+	"oxc.enable": true,
 }
